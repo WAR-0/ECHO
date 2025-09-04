@@ -1,0 +1,45 @@
+# Core ML
+torch>=2.0.0
+transformers>=4.35.0
+safetensors>=0.4.0
+peft>=0.7.0  # For LoRA
+accelerate>=0.25.0
+
+# Vision
+Pillow>=10.0.0
+opencv-python>=4.8.0
+torchvision>=0.15.0
+
+# Audio
+librosa>=0.10.0
+soundfile>=0.12.0
+pyaudio>=0.2.13
+
+# Vector Database
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+
+# Inference
+vllm>=0.2.0
+ray>=2.8.0
+
+# Monitoring
+wandb>=0.16.0
+tensorboard>=2.15.0
+
+# Utils
+numpy>=1.24.0
+scipy>=1.11.0
+pandas>=2.0.0
+tqdm>=4.66.0
+python-dotenv>=1.0.0
+pyyaml>=6.0
+
+# Async
+aiohttp>=3.9.0
+asyncio>=3.4.3
+
+# Testing
+pytest>=7.4.0
+pytest-asyncio>=0.21.0
+pytest-cov>=4.1.0

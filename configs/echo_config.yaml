@@ -1,0 +1,57 @@
+# ECHO System Configuration
+
+system:
+  name: "ECHO"
+  version: "0.1.0"
+  debug: false
+
+model:
+  base_model: "Qwen/Qwen2.5-7B"
+  vision_model: "llava-hf/llava-1.5-7b-hf"
+  voice_model: "sesame/csm-1b"
+  device: "cuda"
+  dtype: "float16"
+  max_length: 8192
+
+memory:
+  sensory_buffer_hours: 2
+  episodic_retention_days: 3
+  consolidation_schedule: "0 3 * * *"  # 3 AM daily
+  lora:
+    rank: 16
+    alpha: 32
+    dropout: 0.1
+    target_modules: ["q_proj", "v_proj"]
+    epochs_per_consolidation: 3
+    learning_rate: 1e-5
+
+sensory:
+  vision:
+    resolution: [1280, 720]
+    fps: 15
+    codec: "h264"
+  audio:
+    sample_rate: 16000
+    channels: 1
+    chunk_duration: 0.5
+
+consciousness:
+  metrics:
+    phi_star:
+      enabled: true
+      update_interval: 1000  # ms
+    gwt:
+      enabled: true
+      broadcast_threshold: 0.7
+    emergence:
+      enabled: true
+      novelty_threshold: 0.8
+  reporting:
+    frequency: "weekly"
+    include_visualizations: true
+
+voice:
+  model: "sesame/csm-1b"
+  speaker_id: 0
+  max_length_ms: 10000
+  emotion_modulation: true
